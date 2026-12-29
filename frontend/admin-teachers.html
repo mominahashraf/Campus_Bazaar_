@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Profiles | Campus Bazaar Admin</title>
+<link rel="stylesheet" href="css/responsive-fixes.css">
+<style>
+:root{--navy:#153e63;--yellow:#ffd84d;--grey:#f1f3f5;--border:#e0e5ea;--muted:#687582}
+*{box-sizing:border-box}body{margin:0;background:var(--grey);font-family:Arial,Helvetica,sans-serif;color:#252a30;line-height:1.5}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.container{width:min(1420px,94%);margin:auto}.navbar{background:var(--navy);color:white;border-bottom:4px solid var(--yellow);position:sticky;top:0;z-index:10}.nav-content{display:flex;align-items:center;min-height:76px;justify-content:space-between;gap:20px;padding:10px 0;flex-wrap:wrap}.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;white-space:nowrap}.logo-mark{display:grid;place-items:center;width:36px;height:36px;background:var(--yellow);color:var(--navy);font-weight:900;border-radius:9px}.nav-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.nav-links a{font-size:14px;font-weight:700;color:#d6e0e9;padding:6px 0}.nav-links .active-link{color:var(--yellow);border-bottom:2px solid var(--yellow)}.admin-profile-pill{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700}.btn-logout{background:var(--yellow);border:none;border-radius:6px;padding:6px 12px;color:var(--navy);font-weight:800}
+main{padding:30px 0 56px}.page-head{background:#fff;border:1px solid var(--border);border-left:5px solid var(--yellow);padding:24px 28px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}.page-head h1{color:var(--navy);font-size:26px;margin:0 0 5px}.page-head p{margin:0;color:var(--muted);font-size:14px}.btn{border:1px solid transparent;border-radius:8px;font-weight:700;padding:10px 16px;background:var(--yellow);color:var(--navy);display:inline-flex;align-items:center;justify-content:center}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#e8f1fa;border-color:#d8e3ec}.btn.danger{color:#a12626;background:#fff2f2;border-color:#efd2d2}.btn.small{padding:6px 10px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:22px}.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.toolbar input{flex:1;min-width:min(200px,100%)}input,select,textarea{border:1px solid #cdd7df;border-radius:8px;padding:11px 12px;color:#252a30;background:white;max-width:100%}input:focus,select:focus,textarea:focus{outline:2px solid #98bedf;outline-offset:1px}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px;text-align:left}th,td{border-bottom:1px solid #e8edf2;padding:14px 12px;vertical-align:middle}th{font-size:12px;text-transform:uppercase;background:#e8f1fa;color:var(--navy);letter-spacing:.02em}td{font-size:14px}td.areas{white-space:pre-line;overflow-wrap:anywhere;max-width:450px}.identity{display:flex;gap:11px;align-items:center;min-width:180px}.avatar{width:44px;height:44px;flex:none;border:2px solid var(--navy);border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#e8f1fa;color:var(--navy);font-weight:800}.identity small{display:block;color:var(--muted)}.badge{display:inline-block;padding:4px 9px;background:#e8f1fa;color:var(--navy);border-radius:5px;font-size:12px;font-weight:700}.badge.inactive{background:#eee;color:#555}.badge.active{background:#e9f7ed;color:#24633b}.actions{display:flex;gap:7px;flex-wrap:wrap}.count{font-size:13px;color:var(--muted);margin-left:auto}.status{padding:12px;border-radius:8px;background:#e8f1fa;color:var(--navy);margin-bottom:14px}.status.error{background:#fbeaea;color:#a12626}.status.ok{background:#e8f7eb;color:#24633b}
+dialog{max-width:min(620px,94vw);width:620px;border:1px solid #d4dce4;border-radius:14px;padding:26px;color:#252a30;box-shadow:0 20px 70px #0003}dialog::backdrop{background:#142c45a0}dialog h2{margin:0 0 18px;color:var(--navy);font-size:22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-field{display:flex;flex-direction:column;gap:6px;min-width:0}.form-field label{font-size:13px;font-weight:700;color:var(--navy)}.full{grid-column:1/-1}textarea{resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:20px}.toggle{display:flex;align-items:center;gap:8px;font-size:14px}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px} [hidden]{display:none!important}@media(max-width:720px){.form-grid{grid-template-columns:1fr}.page-head,.panel{padding:16px}.nav-content{gap:10px}}
+</style>
+</head>
+<body>
+<header class="navbar"><div class="container nav-content"><a class="logo" href="admin-dashboard.html"><span class="logo-mark">CB</span>Campus Bazaar Admin</a><nav class="nav-links"><a href="admin-dashboard.html">Dashboard</a><a href="admin-reports.html">Flagged Reports</a><a href="admin-students.html">Student Accounts</a><a class="active-link" href="admin-teachers.html">Teacher Profiles</a><a href="admin-announcements.html">Announcements</a></nav><div class="admin-profile-pill"><span id="adminName">Administrator</span><button class="btn-logout" id="logout">Log out</button></div></div></header>
+<main class="container">
+<section class="page-head"><div><h1>Teacher Profiles</h1><p>Manage the read-only faculty directory shown on the student mentorship page.</p></div><button class="btn" id="addTeacher">+ Add Teacher</button></section>
+<section class="panel">
+<div class="toolbar"><input id="search" type="search" placeholder="Search name or course" aria-label="Search teachers"><select id="department" aria-label="Filter by department"><option value="">All departments</option><option>DS</option><option>SE</option><option>BDA</option><option>APC</option></select><button class="btn secondary" id="refresh">Refresh</button><span class="count" id="count"></span></div>
+<div class="status" id="status" role="status">Loading teachers...</div>
+<div class="table-scroll"><table><thead><tr><th>Teacher</th><th>Department</th><th>Courses / Teaching areas</th><th>Visibility</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<dialog id="editor"><form id="teacherForm"><h2 id="formTitle">Add Teacher</h2><div class="status error" id="formError" role="alert" hidden></div><div class="form-grid">
+<div class="form-field full"><label for="fullName">Full name *</label><input id="fullName" required maxlength="100"></div>
+<div class="form-field"><label for="dept">Department *</label><select id="dept" required><option>DS</option><option>SE</option><option>BDA</option><option>APC</option></select></div>
+<div class="form-field"><label for="gender">Avatar preference</label><select id="gender"><option value="">Neutral</option><option>Female</option><option>Male</option></select></div>
+<div class="form-field full"><label for="designation">Designation</label><input id="designation" maxlength="100" placeholder="Faculty"></div>
+<div class="form-field full"><label for="teachingAreas">Courses / Teaching areas (one per line)</label><textarea id="teachingAreas" rows="4" maxlength="600" placeholder="CSC-204 — Software Engineering"></textarea></div>
+<label class="toggle full"><input type="checkbox" id="isActive" checked> Show this profile to students</label>
+</div><div class="dialog-actions"><button type="button" class="btn secondary" id="cancel">Cancel</button><button class="btn" id="save" type="submit">Save profile</button></div></form></dialog>
+<footer>Campus Bazaar Administrative Console</footer>
+<script src="js/api-config.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+if(!getAuthToken()||!isAdminPortal()){location.replace("http://localhost:5501/admin-login.html");return;}
+const user=getAuthUser();$("adminName").textContent=user?.adminId||user?.name||"Administrator";
+$("logout").onclick=()=>{clearAuthSession();location.replace("admin-login.html");};
+let teachers=[], editing=null, busy=false;
+function status(message,type=""){const el=$("status");el.hidden=!message;el.textContent=message;el.className="status "+type;}
+async function api(path="",method="GET",body){
+ const response=await fetch(API_CONFIG.MAIN_API_URL+"/api/admin/teachers"+path,{method,headers:getAuthHeaders({"Content-Type":"application/json"}),cache:"no-store",...(body?{body:JSON.stringify(body)}:{})});
+ const payload=await response.json().catch(()=>null);
+ if(response.status===401||response.status===403)throw Error("Admin session expired or access denied. Please log in again.");
+ if(!response.ok)throw Error(payload?.message||"Teacher request failed. Make sure the updated backend is running.");
+ return payload?.data;
+}
+function cell(tr,text,className){const td=document.createElement("td");if(className)td.className=className;td.textContent=text||"—";tr.append(td);return td;}
+function makeButton(label,kind,handler){const b=document.createElement("button");b.type="button";b.className="btn small "+kind;b.textContent=label;b.onclick=handler;return b;}
+function render(){
+ const q=$("search").value.trim().toLowerCase(), dept=$("department").value;
+ const list=teachers.filter(t=>(!dept||t.departmentCode===dept)&&(!q||[t.fullName,t.designation,t.teachingAreas].join(" ").toLowerCase().includes(q)));
+ $("count").textContent=list.length+" of "+teachers.length+" teachers";
+ $("rows").replaceChildren();if(!list.length){const row=document.createElement("tr"),td=cell(row,"No teacher profiles found.");td.colSpan=5;$("rows").append(row);return;}
+ for(const t of list){
+  const tr=document.createElement("tr"),identityCell=cell(tr,"");identityCell.replaceChildren();const identity=document.createElement("div");identity.className="identity";identityCell.append(identity);
+  const a=document.createElement(t.gender==="Male"||t.gender==="Female"?"img":"span");a.className="avatar";
+  if(a.tagName==="IMG"){a.src=t.gender==="Female"?"assets/female m.jpg":"assets/male m.jpg";a.alt="Faculty avatar";}else a.textContent="CB";
+  const caption=document.createElement("div"),name=document.createElement("strong"),designation=document.createElement("small");name.textContent=t.fullName;designation.textContent=t.designation;caption.append(name,designation);identity.append(a,caption);
+  cell(tr,t.departmentCode);cell(tr,t.teachingAreas,"areas");
+  const visibility=cell(tr,"");visibility.replaceChildren();const badge=document.createElement("span");badge.className="badge "+(t.isActive?"active":"inactive");badge.textContent=t.isActive?"Visible":"Hidden";visibility.append(badge);
+  const actionsCell=cell(tr,"");actionsCell.replaceChildren();const actions=document.createElement("div");actions.className="actions";actionsCell.append(actions);actions.append(makeButton("Edit","secondary",()=>openEditor(t)),makeButton("Delete","danger",()=>remove(t)));
+  $("rows").append(tr);
+ }
+}
+async function load(message){status("Loading teacher profiles...");try{const data=await api();if(!Array.isArray(data))throw Error("Updated teacher API not found.");teachers=data;render();status(message||"",message?"ok":"");}catch(e){teachers=[];render();status(e.message,"error");}}
+function openEditor(t){editing=t?.teacherId??null;$("formTitle").textContent=t?"Edit Teacher":"Add Teacher";$("fullName").value=t?.fullName||"";$("dept").value=t?.departmentCode||"DS";$("gender").value=t?.gender||"";$("designation").value=t?.designation||"Faculty";$("teachingAreas").value=t?.teachingAreas||"";$("isActive").checked=t?.isActive??true;$("formError").hidden=true;$("editor").showModal();}
+async function remove(t){if(busy||!confirm("Delete the profile for "+t.fullName+"? It will disappear from the student directory."))return;busy=true;try{await api("/"+t.teacherId,"DELETE");await load("Teacher profile deleted.");}catch(e){status(e.message,"error");}finally{busy=false;}}
+$("teacherForm").onsubmit=async event=>{event.preventDefault();if(busy)return;busy=true;$("save").disabled=true;$("formError").hidden=true;try{await api(editing?"/"+editing:"",editing?"PUT":"POST",{fullName:$("fullName").value,departmentCode:$("dept").value,gender:$("gender").value,designation:$("designation").value,teachingAreas:$("teachingAreas").value,isActive:$("isActive").checked});$("editor").close();await load(editing?"Teacher profile updated.":"Teacher profile added.");}catch(e){$("formError").textContent=e.message;$("formError").hidden=false;}finally{busy=false;$("save").disabled=false;}};
+$("addTeacher").onclick=()=>openEditor(null);$("cancel").onclick=()=>$("editor").close();$("search").oninput=render;$("department").onchange=render;$("refresh").onclick=()=>load();
+load();
+})();
+</script>
+</body>
+</html>

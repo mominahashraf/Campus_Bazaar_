@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Community Chat | Campus Bazaar</title>
+
+    <style>
+        :root {
+            --blue: #153e63;
+            --blue-dark: #0e2e4c;
+            --blue-light: #e8f1fa;
+            --yellow: #ffd84d;
+            --yellow-hover: #ffcd24;
+            --grey: #f1f3f5;
+            --white: #ffffff;
+            --text: #252a30;
+            --muted: #687582;
+            --border: #e0e5ea;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--grey);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        .container {
+            width: min(1150px, 92%);
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        /* NAVIGATION BAR */
+
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .nav-content {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--blue);
+            white-space: nowrap;
+        }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: var(--yellow);
+            color: var(--blue);
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+            .nav-links a {
+                font-size: 14px;
+                font-weight: 600;
+                color: #485563;
+                transition: color 0.2s;
+            }
+
+                .nav-links a:hover,
+                .nav-links a.active-link {
+                    color: var(--blue);
+                }
+
+        .user-nav-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 10px 4px 6px;
+            border-radius: 30px;
+            background: var(--grey);
+            border: 1px solid var(--border);
+        }
+
+        .nav-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--yellow);
+            background: var(--white);
+        }
+
+        .nav-user-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            padding-left: 4px;
+        }
+
+            .btn-logout:hover {
+                color: #d93838;
+            }
+
+        .menu-toggle {
+            display: none;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--blue);
+            padding: 8px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        /* UNIFIED SINGLE CHAT LAYOUT */
+
+        .chat-container {
+            flex: 1;
+            padding: 26px 0 48px;
+            width: 100%;
+        }
+
+        .chat-card {
+            width: 100%;
+            height: 580px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(21, 62, 99, 0.06);
+        }
+
+        .chat-main {
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            min-width: 0;
+            height: 100%;
+        }
+
+        .chat-main-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--white);
+        }
+
+        .header-title-area h3 {
+            font-size: 16px;
+            color: var(--blue);
+            font-weight: 800;
+        }
+
+        .header-title-area p {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .connection-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: var(--blue-light);
+            color: var(--blue);
+        }
+
+        /* MESSAGES AREA */
+
+        .messages-area {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: #fafbfc;
+        }
+
+        .msg-row {
+            display: flex;
+            gap: 12px;
+            max-width: 76%;
+        }
+
+            .msg-row.outbound {
+                margin-left: auto;
+                flex-direction: row-reverse;
+            }
+
+        .msg-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--blue);
+            flex-shrink: 0;
+        }
+
+        .msg-bubble {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border-top-left-radius: 2px;
+        }
+
+        .msg-row.outbound .msg-bubble {
+            background: var(--blue);
+            color: var(--white);
+            border-color: var(--blue);
+            border-top-left-radius: 12px;
+            border-top-right-radius: 2px;
+        }
+
+        .msg-sender {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--blue);
+            margin-bottom: 4px;
+        }
+
+        .msg-row.outbound .msg-sender {
+            color: var(--yellow);
+            text-align: right;
+        }
+
+        .msg-text {
+            font-size: 13px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 5px;
+            display: block;
+        }
+
+        .msg-row.outbound .msg-time {
+            color: #d6e0e9;
+            text-align: right;
+        }
+
+        /* CHAT INPUT AREA */
+
+        .chat-input-area {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .chat-input-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input-field {
+            flex: 1;
+            height: 44px;
+            padding: 0 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+        }
+
+            .chat-input-field:focus {
+                border-color: var(--blue);
+            }
+
+        .btn-send {
+            background: var(--yellow);
+            color: var(--blue);
+            border: none;
+            padding: 0 22px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+            .btn-send:hover {
+                background: var(--yellow-hover);
+            }
+
+        /* FOOTER */
+
+        .footer {
+            background: #202a34;
+            color: var(--white);
+            padding: 16px 0;
+            margin-top: auto;
+            width: 100%;
+        }
+
+        .footer-bottom {
+            color: #bdc7d0;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 760px) {
+            .nav-content {
+                min-height: 70px;
+                flex-wrap: wrap;
+                padding: 14px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                order: 3;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 10px 0;
+            }
+
+                .nav-links.active {
+                    display: flex;
+                }
+
+                .nav-links a {
+                    padding: 10px 0;
+                    border-top: 1px solid var(--border);
+                }
+        }
+    </style>
+    <link rel="stylesheet" href="css/responsive-fixes.css">
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+        <div class="container nav-content">
+
+            <a href="dashboard.html" class="logo" aria-label="Campus Bazaar homepage">
+                <span class="logo-mark">CB</span>
+                <span>Campus Bazaar</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
+                Menu
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="resources.html">Resources</a>
+                <a href="upload.html">Upload</a>
+                <a href="mentorship.html">Mentorship</a>
+                <a href="profile.html">My Profile</a>
+                <a href="chat.html" class="active-link">Messages</a>
+                <a href="ai-assistant.html">AI Assistant</a>
+            </nav>
+
+            <div class="user-nav-profile">
+                <img id="navAvatar" src="assets/male.jpg" alt="Profile Avatar" class="nav-avatar">
+                <span id="navName" class="nav-user-name">Student</span>
+                <button type="button" class="btn-logout" id="logoutBtn">Log out</button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MAIN CHAT INTERFACE -->
+
+    <main class="chat-container">
+        <div class="container">
+
+            <div class="chat-card">
+
+                <section class="chat-main">
+
+                    <div class="chat-main-header">
+                        <div class="header-title-area">
+                            <h3>Campus Community Study Chat</h3>
+                            <p>Unified peer-to-peer chat across DS, SE, BDA, and APC &bull; 24-hour message history</p>
+                        </div>
+                        <span id="socketStatus" class="connection-badge">Connecting...</span>
+                    </div>
+
+                    <!-- MESSAGES CONTAINER -->
+
+                    <div class="messages-area" id="messagesArea"></div>
+
+                    <!-- CHAT INPUT FORM -->
+
+                    <div class="chat-input-area">
+                        <form class="chat-input-form" id="chatInputForm">
+                            <input type="text" id="chatInput" class="chat-input-field" placeholder="Message your classmates across all departments..." required autocomplete="off">
+                            <button type="submit" class="btn-send">Send</button>
+                        </form>
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <div class="container footer-bottom">
+            &copy; 2026 Campus Bazaar. Built for students, by students.
+        </div>
+    </footer>
+
+    
+    <script src="js/api-config.js"></script>
+    <script>if (!(sessionStorage.getItem("cb_token") || localStorage.getItem("cb_token")) || (sessionStorage.getItem("cb_token") || localStorage.getItem("cb_token"))==="local-demo-token") { location.replace("login.html"); }</script>
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        (function () {
+            const MAIN_API_BASE = (typeof API_CONFIG !== "undefined" && API_CONFIG.MAIN_API_URL)
+                ? API_CONFIG.MAIN_API_URL
+                : "http://localhost:5195";
+            const SOCKET_SERVER_URL = "http://localhost:3001";
+
+            const userData = JSON.parse((sessionStorage.getItem("cb_user") || localStorage.getItem("cb_user")) || "null") ||
+                             JSON.parse((sessionStorage.getItem("registeredStudent") || localStorage.getItem("registeredStudent")) || "null") ||
+                             JSON.parse((sessionStorage.getItem("currentUser") || localStorage.getItem("currentUser")) || "null");
+
+            const myRegNo = (userData && (userData.registrationNumber || userData.regNo))
+                ? (userData.registrationNumber || userData.regNo)
+                : "2025-DS-04";
+            const myName = (userData && (userData.fullName || userData.name))
+                ? (userData.fullName || userData.name)
+                : myRegNo;
+            const myDept = (userData && userData.department) ? userData.department : "DS";
+            const myAvatar = (userData && userData.avatar) ? userData.avatar : "assets/male.jpg";
+
+            const defaultMessages = [
+                {
+                    senderRegNo: "2025-DS-11",
+                    senderName: "Ayesha Khan",
+                    department: "DS",
+                    avatar: "assets/female.jpg",
+                    messageText: "Has anyone solved Question 4 in the DS-302 SQL normalization lab?",
+                    sentAt: "2:14 PM"
+                },
+                {
+                    senderRegNo: "2024-SE-19",
+                    senderName: "Hamza Ahmed",
+                    department: "SE",
+                    avatar: "assets/male.jpg",
+                    messageText: "Yes! Split the composite key first for 2NF, then remove transitive dependencies for 3NF.",
+                    sentAt: "2:18 PM"
+                }
+            ];
+
+            let chatMessages = [];
+
+            // Mobile navigation toggle
+            const menuToggle = document.getElementById("menuToggle");
+            const navLinks = document.getElementById("navLinks");
+
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener("click", function () {
+                    navLinks.classList.toggle("active");
+                    const isOpen = navLinks.classList.contains("active");
+                    menuToggle.setAttribute("aria-expanded", String(isOpen));
+                    menuToggle.textContent = isOpen ? "Close" : "Menu";
+                });
+            }
+
+            // Logout button listener
+            const logoutBtn = document.getElementById("logoutBtn");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function () {
+                    localStorage.removeItem("cb_token"); sessionStorage.removeItem("cb_token");
+                    localStorage.removeItem("cb_user"); sessionStorage.removeItem("cb_user");
+                    localStorage.removeItem("currentUser"); sessionStorage.removeItem("currentUser");
+                    sessionStorage.removeItem("campus_bazaar_token");
+                    alert("You have logged out.");
+                    window.location.href = "login.html";
+                });
+            }
+
+            // Populate navbar identity
+            if (userData) {
+                const navName = document.getElementById("navName");
+                const navAvatar = document.getElementById("navAvatar");
+                if (navName) navName.textContent = myName;
+                if (navAvatar && userData.avatar) navAvatar.setAttribute("src", userData.avatar);
+            }
+
+            function appendMessageToDom(msg) {
+                const messagesArea = document.getElementById("messagesArea");
+                if (!messagesArea) return;
+
+                const isOutbound = msg.senderRegNo === myRegNo;
+
+                const row = document.createElement("div");
+                row.className = isOutbound ? "msg-row outbound" : "msg-row";
+
+                const avatarImg = document.createElement("img");
+                avatarImg.className = "msg-avatar";
+                avatarImg.src = isOutbound ? myAvatar : (msg.avatar || "assets/female.jpg");
+                avatarImg.alt = msg.senderName || "Student";
+
+                const bubble = document.createElement("div");
+                bubble.className = "msg-bubble";
+
+                const senderDiv = document.createElement("div");
+                senderDiv.className = "msg-sender";
+                if (isOutbound) {
+                    senderDiv.textContent = "You";
+                } else {
+                    senderDiv.textContent = (msg.senderName || "Student") + " (" + (msg.senderRegNo || "") + " • " + (msg.department || "IDS") + ")";
+                }
+
+                const textDiv = document.createElement("div");
+                textDiv.className = "msg-text";
+                textDiv.textContent = msg.messageText || msg.text || "";
+
+                const timeSpan = document.createElement("span");
+                timeSpan.className = "msg-time";
+                timeSpan.textContent = msg.sentAt ? new Date(msg.sentAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}) : "";
+
+                bubble.appendChild(senderDiv);
+                bubble.appendChild(textDiv);
+                bubble.appendChild(timeSpan);
+
+                row.appendChild(avatarImg);
+                row.appendChild(bubble);
+
+                messagesArea.appendChild(row);
+                messagesArea.scrollTop = messagesArea.scrollHeight;
+            }
+
+            function renderAllMessages() {
+                const messagesArea = document.getElementById("messagesArea");
+                if (!messagesArea) return;
+                messagesArea.innerHTML = "";
+
+                for (let i = 0; i < chatMessages.length; i++) {
+                    appendMessageToDom(chatMessages[i]);
+                }
+            }
+
+            const socketStatus=document.getElementById("socketStatus");
+            // Load 24-hour message history from backend/database
+            async function loadChatHistory() {
+                try {
+                    const token = (sessionStorage.getItem("cb_token") || localStorage.getItem("cb_token")) || sessionStorage.getItem("campus_bazaar_token");
+                    const headers = token ? { Authorization: "Bearer " + token } : {};
+                    const res = await fetch(MAIN_API_BASE + "/api/chat", { headers: headers });
+                    if (res.ok) {
+                        const payload = await res.json();
+                        const msgs = Array.isArray(payload) ? payload : (payload.data || payload.messages || []);
+                        if (Array.isArray(msgs)) {
+                            chatMessages = msgs;
+                            localStorage.setItem("cb_unified_chat", JSON.stringify(chatMessages));
+                        }
+                    } else { throw new Error("Chat unavailable"); }
+                    if(socketStatus) socketStatus.textContent="Live database • updates every 3s";
+                } catch (e) { if(socketStatus) socketStatus.textContent="Backend offline / login required"; }
+                renderAllMessages();
+            }
+
+            // Send Message Handler
+            const chatInputForm = document.getElementById("chatInputForm");
+            if (chatInputForm) {
+                chatInputForm.addEventListener("submit", async function (event) {
+                    event.preventDefault();
+                    const input = document.getElementById("chatInput");
+                    if (!input) return;
+
+                    const messageText = String(input.value || "").trim();
+                    if (!messageText) return;
+
+                    try {
+                        const result=await callMainApi("/api/chat",{method:"POST",body:JSON.stringify({messageText})});
+                        if(!result.ok) throw new Error(result.payload?.message||"Message not saved");
+                        input.value="";
+                        await loadChatHistory();
+                    } catch(err) { alert(err.message); }
+                });
+            }
+
+            loadChatHistory();
+            setInterval(loadChatHistory,3000);
+        })();
+    </script>
+</body>
+</html>
