@@ -1,0 +1,1 @@
+const APP_CONFIG = { API_BASE_URL: "http://localhost:5195", ENDPOINTS: { RESOURCES:"/api/resources", AUTH_LOGIN:"/api/auth/login", AUTH_REGISTER:"/api/auth/register", UPLOAD:"/api/resources/upload" } };
